@@ -5,24 +5,23 @@ Every piece of text a visitor can see, and which file to change it in.
 ## The site in one picture
 
 ```
-bingyixuan.com/            first page: pick "The Classroom" or "The Standard CV"
-├── (same page) #room      the 3D classroom            index.html + content.js + scene.js + sidedesk.js + app.js
-└── old/                   the standard / professional CV page   old/index.html (plain HTML)
+bingyixuan.com/            the main page: the standard CV, with the classroom in a box   index.html (plain HTML)
+└── (same page) #room      the box grown to full screen: the 3D classroom            room.html + content.js + scene.js + sidedesk.js + app.js
 ```
 
 **House rule for now (Oct 2026):** the site stays light. It lists what exists — labs, project
 names, roles — with **no descriptions**, it leaves out work that is still in progress, and the
 CV itself is **available on request** rather than posted. Nothing on the site links to a CV file.
 
-**There are two copies of your CV text**: the classroom reads `content.js`; the standard CV is
-hand-written HTML in `old/index.html`. When a fact changes (new paper, new job), change it in
+**There are two copies of your CV text**: the classroom reads `content.js`; the main page is
+hand-written HTML in `index.html`. When a fact changes (new paper, new job), change it in
 **both**.
 
 | File | What's in it | How hard |
 | --- | --- | --- |
 | **`content.js`** | Every panel in the classroom. ~95% of the classroom's words. | Easy — plain text in quotes |
-| **`old/index.html`** | The whole standard CV page. | Easy — plain HTML |
-| **`index.html`** | The first page (the two choices) and the on-screen buttons | Easy — plain HTML |
+| **`index.html`** | The main page: the standard CV and the classroom box. | Easy — plain HTML |
+| **`room.html`** | The classroom's page: its on-screen buttons and styles | Easy — plain HTML |
 | **`scene.js`** | Text *painted onto 3D objects* — posters, pennants, book covers, laptop screen | Harder — buried in drawing code |
 | **`sidedesk.js`** | The side-projects desk: the rabbit, the robot, the "SIDE PROJECTS" sign | Harder — 3D code |
 | **`app.js`** | Behaviour: looking around, the dots, the bottom bar, the panels, the game | Only for behaviour changes |
@@ -162,12 +161,12 @@ and the classroom never loads — open the browser console (`Cmd+Option+J`) and 
 
 ---
 
-# Part 2 — `old/index.html` (the standard CV)
+# Part 2 — `index.html` (the main page)
 
 Plain HTML, top to bottom in the order you see it, built like a typical academic homepage:
 
-1. **Hero** — photo, a two-paragraph bio ("I work with …; previously …"), a few topic tags,
-   and "CV available on request".
+1. **Hero** — small photo, a two-paragraph bio ("I work with …; previously …"), a few topic tags,
+   and "CV available on request". Beside it, the classroom box (Part 3).
 2. **Publications**
 3. **Projects** — the rabbit, the robot, MathVisual.
 4. **Background** — Education, Research, Teaching & work, Honors: one line each, names only.
@@ -178,32 +177,36 @@ Search for the text you want to change and edit it in place.
 - **Add a line to Background:** copy an `<li class="entry-row">` block inside the right list.
   The small second line is the `<span class="row-sub">`.
 - **Add a personal project:** copy a `project-card` `<article>` in the Projects section.
-- **Styles** are in `old/css/style.css`; the nav highlighting uses the `sections` list in
-  `old/js/main.js` — add a section's id there if you add a section.
+- **Styles** are in `css/style.css`; the nav highlighting uses the `sections` list in
+  `js/main.js` — add a section's id there if you add a section.
 
 ---
 
-# Part 3 — `index.html` (first page + on-screen buttons)
+# Part 3 — the classroom box, and the buttons inside the classroom
 
-### The first page
+### The classroom box on the main page (`index.html`)
 
-Two cards side by side — search for `class="choices"`:
+The framed box in the hero is the real 3D classroom, running small as a preview: it looks
+around slowly, follows the visitor's mouse, and its things carry pulsing dots. Clicking the
+box (or **Interactive classroom** in the nav) grows it to fill the screen. Search for
+`class="room-slot"`:
 
 | What | Search for |
 | --- | --- |
-| Your name and the line under it | `intro-head-name`, `intro-head-role` |
-| "One CV, two ways to read it" | `intro-q` |
-| Left card (the classroom): tag, title, description, the three facts, button | `choice-room` |
-| Right card (the standard CV): same parts | `choice-pro` |
-| The **"Work in progress"** line | `intro-disclaimer` — delete the `<p>` to remove it |
+| The sentence at the bottom of the box | `roomCaption` |
+| The yellow button ("Step inside") | `room-cta` |
+| The chalk sketch shown while the room loads | `room-sketch` |
+| The box's look (wood frame, size, shadow) | "The classroom box" in `css/style.css` |
+| How it opens and closes | "The classroom box" at the bottom of `js/main.js` |
 
-A link to `bingyixuan.com/#room` skips this page and goes straight into the classroom.
+A link to `bingyixuan.com/#room` opens the classroom straight away. The browser's Back
+button, Esc, or "Leave the classroom" brings the visitor back to the page.
 
-### On-screen buttons in the classroom
+### On-screen buttons in the classroom (`room.html`)
 
 | Text | Search for |
 | --- | --- |
-| `Standard CV →` (top right) | `hud tr` |
+| `← Leave the classroom` (top right) | `leaveChip` |
 | `Click anything to walk over to it · click again for more · drag to look around` | `id="hint"` (the touch-screen wording is in `app.js`, search `isTouch`) |
 | `◎ recenter`, `← Back to my seat` | `recenterBtn`, `seatBtn` |
 | The bottom bar (About · Research · …) | `SECTIONS` at the top of `app.js` |
@@ -211,6 +214,7 @@ A link to `bingyixuan.com/#room` skips this page and goes straight into the clas
 ### Browser tab title
 
 `<title>` near the top of `index.html`, plus the `<meta name="description">` just below.
+`room.html` has its own.
 
 ### Hover labels
 
@@ -245,23 +249,24 @@ misses the trash can — are also in `scene.js`: search `goldfish`, `mobile`, `t
 
 ### 1. Bump the cache version — required for JS edits
 
-If you changed **`content.js`, `sidedesk.js`, `scene.js`, or `app.js`**, open `index.html`,
+If you changed **`content.js`, `sidedesk.js`, `scene.js`, or `app.js`**, open `room.html`,
 go to the `<script src=…>` lines near the bottom, and bump all four numbers together:
 
 ```html
-<script src="content.js?v=39"></script>    →   ?v=40
-<script src="sidedesk.js?v=39"></script>   →   ?v=40
-<script src="scene.js?v=39"></script>      →   ?v=40
-<script src="app.js?v=39"></script>        →   ?v=40
+<script src="content.js?v=40"></script>    →   ?v=41
+<script src="sidedesk.js?v=40"></script>   →   ?v=41
+<script src="scene.js?v=40"></script>      →   ?v=41
+<script src="app.js?v=40"></script>        →   ?v=41
 ```
 
 Skip this and returning visitors keep seeing the old version. Not needed for HTML-only edits.
+If you changed **`css/style.css` or `js/main.js`**, bump the `?v=` on those two lines in `index.html` the same way.
 
 ### 2. The CV
 
 The CV is **not on the site**. `cv.html` is a small "CV available on request" page (old links
 to it still land somewhere sensible), and the PDF files were removed. To post a CV again
-later, add the file and link to it from `old/index.html` and `content.js` → `rightboard.contacts`.
+later, add the file and link to it from `index.html` and `content.js` → `rightboard.contacts`.
 
 ### 3. Preview, then publish
 
@@ -283,17 +288,16 @@ See `RUNNING.md` for the full command reference.
 
 | I want to change… | Go to |
 | --- | --- |
-| A research project name | `content.js` → `whiteboard.items` (classroom) · Background list in `old/index.html` |
-| My bio | `content.js` → `leftboard.body` **and** the hero in `old/index.html` |
-| Education | `content.js` → `leftboard.education` **and** `old/index.html` (Background) |
-| Publications | `content.js` → `textbook.pubs` **and** `old/index.html` |
-| The rabbit / robot descriptions | `content.js` → `maker` **and** `old/index.html` (Projects) |
-| Teaching, jobs, honors | `content.js` → `bulletin.items` **and** `old/index.html` (Background) |
-| Email / GitHub / LinkedIn | `content.js` → `rightboard.contacts` **and** `old/index.html` + `old/js/main.js` (email) |
+| A research project name | `content.js` → `whiteboard.items` (classroom) · Background list in `index.html` |
+| My bio | `content.js` → `leftboard.body` **and** the hero in `index.html` |
+| Education | `content.js` → `leftboard.education` **and** `index.html` (Background) |
+| Publications | `content.js` → `textbook.pubs` **and** `index.html` |
+| The rabbit / robot descriptions | `content.js` → `maker` **and** `index.html` (Projects) |
+| Teaching, jobs, honors | `content.js` → `bulletin.items` **and** `index.html` (Background) |
+| Email / GitHub / LinkedIn | `content.js` → `rightboard.contacts` **and** `index.html` + `js/main.js` (email) |
 | Favorite books | `content.js` → `bookshelf.books` |
 | Diary entries | `content.js` → `notebook.entries` |
-| The first page | `index.html` — search `choices` |
-| The "Work in progress" line | `index.html` — search `intro-disclaimer` |
+| The classroom box on the main page | `index.html` — search `room-slot` |
 | Browser tab title | `index.html` `<title>` |
 | Wall poster slogans, pennants | `scene.js` — `makePoster(`, `makePennant(` |
 | Hover tooltips | `scene.js` / `sidedesk.js` — `userData.label` |

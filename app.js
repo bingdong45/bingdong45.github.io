@@ -1,4 +1,4 @@
-// App glue: first-page chooser, look controls, hotspots, section dock, overlays, tweaks.
+// App glue: entering / previewing the room, look controls, hotspots, section dock, overlays, tweaks.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const canvas = $('scene');
@@ -11,7 +11,6 @@
   const timeChip = $('timeChip');
   const dayChip = $('dayChip');
   const loader = $('loader');
-  const enterBtn = $('enterBtn');
   const dock = $('dock');
   const hotspotLayer = $('hotspots');
   const C = window.CONTENT;
@@ -70,21 +69,55 @@
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (isTouch) hint.textContent = 'Tap anything to walk over to it · tap again for more';
 
-  // ---- first page: the visitor picks the classroom or the standard CV ----
+  // ---- two ways in ----
+  // On its own (room.html) you walk straight in. Inside the box on the main page
+  // (room.html?embed=1) the room starts as a preview — no controls, slowly looking around —
+  // and the main page tells it when the visitor steps inside or leaves (see js/main.js).
+  const EMBED = document.documentElement.classList.contains('embed');
+  const tellPage = (type) => { if (EMBED) window.parent.postMessage({ type }, '*'); };
   let three = null;
   let entered = false;
-  let wantEnter = location.hash === '#room';   // deep link straight into the room
-  function enterRoom() {
+  let preview = false;
+  let wantEnter = EMBED ? null : { intro: true };   // a request to enter that arrived before the scene was built
+  let hintTimer = 0;
+  function enterRoom(opts) {
     if (entered) return;
-    if (!three) { wantEnter = true; return; }  // scene still building — enter as soon as it is
+    if (!three) { wantEnter = opts || {}; return; }
     entered = true;
+    preview = false;
     loader.classList.add('hidden');
+    document.body.classList.remove('preview');
     document.body.classList.add('in-room');
     canvas.classList.add('live');
-    if (three.playIntro && !reducedMotion) three.playIntro();
-    setTimeout(() => hint.classList.add('faded'), 16000);
+    three.paused = false;
+    look.parYaw = look.parPitch = 0;
+    lookTo(HOME.yaw, HOME.pitch);
+    // the walk in through the door — skipped when you were already looking at the room in the box
+    if (opts && opts.intro && three.playIntro && !reducedMotion) three.playIntro();
+    hint.classList.remove('faded');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.add('faded'), 16000);
   }
-  enterBtn.addEventListener('click', enterRoom);
+  function startPreview() {
+    preview = true;
+    document.body.classList.add('preview');
+    canvas.classList.add('live');
+  }
+  // back out to the main page: put everything down, sit back in the seat, become the preview again
+  function leaveRoom(silent) {
+    if (!EMBED) { location.href = './'; return; }
+    if (entered) {
+      closeOverlay();
+      backToSeat();
+      three.introActive = false;
+      three.camera.position.copy(seat);
+      entered = false;
+      document.body.classList.remove('in-room');
+      startPreview();
+    }
+    if (!silent) tellPage('room:leave');
+  }
+  $('leaveChip').addEventListener('click', (e) => { if (EMBED) { e.preventDefault(); leaveRoom(); } });
 
   // ---- init three ----
   // The boards are painted with the web fonts, so wait for them (briefly) before building.
@@ -106,9 +139,10 @@
     console.error(err);
   }
   if (!three) {
-    // no WebGL: the classroom can't run, so point at the standard CV instead
-    enterBtn.disabled = true;
-    $('enterCta').textContent = '3D is not available in this browser';
+    // no WebGL: the classroom can't run, so point back at the main page instead
+    $('loaderMsg').textContent = 'The 3D classroom is not available in this browser.';
+    $('loaderLink').hidden = false;
+    tellPage('room:unavailable');
     return;
   }
   window.Classroom.updateWindow(three, effectiveTimeMode());
@@ -333,7 +367,7 @@
   }
   const _v = new THREE.Vector3();
   function updateSpots() {
-    const show = entered && !three.introActive;
+    const show = (entered || preview) && !three.introActive && !three.paused;
     for (const s of spots) {
       let on = false;
       if (show) {
@@ -351,7 +385,23 @@
 
   // The camera eases toward its target, so the world under the cursor keeps drifting —
   // re-run hover and re-place the hotspots every frame.
+  // ---- the preview's idle look ----
+  // In the box on the main page nobody is steering, so the view drifts slowly across the boards.
+  // While the visitor's mouse is over the box, the main page sends its position and the room
+  // looks toward it instead — the first sign that this picture answers back.
+  const previewPointer = { on: false, nx: 0, ny: 0 };
+  function tickPreview() {
+    if (!preview || entered) return;
+    if (previewPointer.on) {
+      lookTo(-previewPointer.nx * 0.5, HOME.pitch - previewPointer.ny * 0.16);
+    } else if (!reducedMotion) {
+      const t = performance.now() / 1000;
+      lookTo(Math.sin(t * 0.22) * 0.42, HOME.pitch + Math.sin(t * 0.13) * 0.04);
+    }
+  }
+
   (function uiTick() {
+    tickPreview();
     tickCamera();
     updateSpots();
     updateRpsFloat();
@@ -568,7 +618,7 @@
 
   window.addEventListener('keydown', (e) => {
     if (!entered || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Escape') { if (openKey) closeOverlay(); else if (focus) backToSeat(); return; }
+    if (e.key === 'Escape') { if (openKey) closeOverlay(); else if (focus) backToSeat(); else if (EMBED) leaveRoom(); return; }
     if (openKey) {
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
@@ -910,5 +960,21 @@
     three.swayAmp = 0;
   }
 
-  if (wantEnter) enterRoom();
+  // ---- messages from the main page (embedded only) ----
+  if (EMBED) {
+    window.addEventListener('message', (e) => {
+      if (e.source !== window.parent) return;
+      const d = e.data || {};
+      if (d.type === 'room:enter') enterRoom({ intro: !!d.intro });
+      else if (d.type === 'room:leave') leaveRoom(true);          // the main page already knows
+      else if (d.type === 'room:pause') three.paused = !entered;          // the box scrolled out of sight
+      else if (d.type === 'room:play') three.paused = false;
+      else if (d.type === 'room:look') { previewPointer.on = true; previewPointer.nx = +d.nx || 0; previewPointer.ny = +d.ny || 0; }
+      else if (d.type === 'room:lookaway') previewPointer.on = false;
+    });
+    startPreview();
+    tellPage('room:ready');
+  }
+
+  if (wantEnter) enterRoom(wantEnter);
 })();

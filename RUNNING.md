@@ -52,9 +52,9 @@ lsof -ti:8000 | xargs kill      # Free up port 8000
 With the server running on port 8000:
 
 ```bash
-open http://localhost:8000                  # First page — pick the classroom or the standard CV
-open http://localhost:8000/#room            # Straight into the 3D classroom
-open http://localhost:8000/old/             # The standard (professional) CV page
+open http://localhost:8000                  # Main page — the standard CV with the classroom in a box
+open http://localhost:8000/#room            # Main page with the classroom already opened
+open http://localhost:8000/room.html        # The classroom on its own
 open http://localhost:8000/cv.html          # "CV available on request" page
 open http://localhost:8000/thesis.html      # Thesis
 open http://localhost:8000/Tutoring_Moves/  # Tutoring Moves Library
@@ -73,8 +73,8 @@ open http://localhost:8000/thesis.pdf
 open index.html
 ```
 
-This works — nothing in the site calls `fetch()`, so there's no CORS problem. But
-prefer the server: asset paths and the Three.js canvas textures behave more
+This mostly works, but the classroom box talks to the page around it, which browsers
+restrict on `file://`. Prefer the server: asset paths and the Three.js canvas textures behave more
 predictably over `http://` than over `file://`.
 
 ---
@@ -103,17 +103,18 @@ open https://github.com/bingdong45/bingdong45.github.io/actions   # Build status
 
 ## 4. The cache-busting gotcha
 
-`index.html` loads its four scripts with a version query string:
+`room.html` loads its four scripts with a version query string:
 
 ```html
-<script src="content.js?v=39"></script>
-<script src="sidedesk.js?v=39"></script>
-<script src="scene.js?v=39"></script>
-<script src="app.js?v=39"></script>
+<script src="content.js?v=40"></script>
+<script src="sidedesk.js?v=40"></script>
+<script src="scene.js?v=40"></script>
+<script src="app.js?v=40"></script>
 ```
 
 **If you edit `content.js`, `sidedesk.js`, `scene.js`, or `app.js`, bump that number** — change
-all four `?v=39` to `?v=40` in `index.html` before you push. Otherwise returning
+all four `?v=40` to `?v=41` in `room.html` before you push. (`index.html` does the same for
+`css/style.css` and `js/main.js`.) Otherwise returning
 visitors' browsers keep serving the old cached file and your change appears to do
 nothing.
 
@@ -150,16 +151,18 @@ git revert <commit-hash>  # Safely undo a commit that's already pushed
 
 | Path                     | What it is                                      |
 | ------------------------ | ----------------------------------------------- |
-| `index.html`             | First page (the two choices) + the classroom's page |
+| `index.html`             | Main page: the standard CV, with the classroom in a box |
+| `room.html`              | The 3D classroom's page (shown inside the box, or on its own) |
 | `scene.js`               | The 3D classroom scene (Three.js)                |
 | `sidedesk.js`            | The side-projects desk: the rabbit and the robot |
 | `app.js`                 | Looking around, hotspots, bottom bar, panels, the game |
 | `content.js`             | Text and data for the classroom panels           |
-| `old/`                   | The standard (professional) CV page              |
+| `old/`                   | Redirect to the main page, so old links still work |
 | `cv.html`                | "CV available on request" page (the PDF is no longer on the site) |
 | `EDITING.md`             | Where every word lives                           |
 | `TODO.md`                | What is still missing (kept local — it is in `.gitignore`) |
-| `css/`, `js/`, `assets/` | Styles, scripts, static assets                   |
+| `css/`, `js/`            | The main page's styles and script                |
+| `assets/`                | Static assets                                    |
 | `img/`, `uploads/`       | Images                                           |
 | `CNAME`                  | Custom domain — **do not delete**, breaks the domain |
 

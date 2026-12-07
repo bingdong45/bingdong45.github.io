@@ -3179,16 +3179,31 @@ window.Classroom = (function () {
     }
     fitFov();
     camera.updateProjectionMatrix();
+    // The lens follows the window at once. The drawing buffer does too for a one-off change
+    // (the preview box on the main page opening or closing); during a run of resizes
+    // (dragging the window edge) it waits until the size settles, so it is not re-made every frame.
+    let resizeTimer = 0, lastResize = 0;
     function onResize() {
+      if (!window.innerWidth || !window.innerHeight) return;
       camera.aspect = window.innerWidth / window.innerHeight;
       fitFov();
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      const fit = () => {
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        renderer.render(scene, camera);     // redraw now, so no frame shows the old buffer stretched
+      };
+      const now = performance.now();
+      clearTimeout(resizeTimer);
+      if (now - lastResize > 250) fit();
+      else resizeTimer = setTimeout(fit, 140);
+      lastResize = now;
     }
     window.addEventListener('resize', onResize);
 
     let t0 = performance.now();
     function frame(tNow) {
+      // paused: the preview box is off screen, so draw nothing until it comes back
+      if (state.paused) { t0 = tNow; state._raf = requestAnimationFrame(frame); return; }
       const dt = Math.min(0.05, (tNow - t0) / 1000);
       t0 = tNow;
       // ease yaw/pitch toward target — frame-rate independent (same feel at 60Hz and 120Hz)
