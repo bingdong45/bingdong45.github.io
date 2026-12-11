@@ -206,6 +206,31 @@ window.SideDesk = (function () {
     });
     group.add(carrot);
 
+    // the rabbit's brain: a microcontroller board with its jumper wires, behind the mat
+    const board = new THREE.Group();
+    board.position.set(0.13, DESK_TOP, -0.303);
+    board.rotation.y = 0.22;
+    mesh(new THREE.BoxGeometry(0.069, 0.004, 0.053), lambert(0x1f5fa8, { emissive: 0x06182c }), 0, 0.002, 0, board);
+    const header = lambert(0x16171b);
+    mesh(new THREE.BoxGeometry(0.05, 0.008, 0.0035), header, 0.004, 0.008, -0.0235, board);
+    mesh(new THREE.BoxGeometry(0.04, 0.008, 0.0035), header, 0.009, 0.008, 0.0235, board);
+    mesh(new THREE.BoxGeometry(0.012, 0.007, 0.011), lambert(0xc9ced2), -0.031, 0.0075, -0.008, board);    // USB port
+    mesh(new THREE.BoxGeometry(0.013, 0.008, 0.012), header, -0.03, 0.008, 0.012, board);                  // power jack
+    mesh(new THREE.BoxGeometry(0.021, 0.0016, 0.014), lambert(0x2c2f36), 0.008, 0.0048, 0.002, board);     // the LED matrix
+    mesh(new THREE.BoxGeometry(0.012, 0.003, 0.012), lambert(0xd8dadc), 0.024, 0.0055, -0.008, board);     // the radio can
+    const boardLed = mesh(new THREE.SphereGeometry(0.0022, 8, 6),
+      new THREE.MeshStandardMaterial({ color: 0x8dff9a, emissive: 0x38e060, emissiveIntensity: 1.4, roughness: 0.4 }),
+      -0.014, 0.0055, 0.014, board);
+    boardLed.userData.noShadow = true;
+    // jumper wires looping off the headers toward the rabbit's patch
+    [[0x2456c8, 0.026, 0.012, -0.02, 0.5, 0.35], [0xe8c21e, 0.021, 0.02, -0.004, -0.3, -0.5],
+     [0x2456c8, 0.03, -0.002, 0.012, 1.3, 0.2], [0x1c1c20, 0.018, 0.022, 0.016, 2.2, -0.3]].forEach(([col, r, x, z, ry, tilt]) => {
+      const wire = mesh(new THREE.TorusGeometry(r, 0.0011, 6, 28, Math.PI * 1.25), lambert(col), x, 0.0085, z, board);
+      wire.rotation.set(Math.PI / 2 + tilt * 0.5, 0, ry);
+      wire.rotation.order = 'YXZ';
+    });
+    group.add(board);
+
     // little circuit board + screwdriver by the robot
     const pcb = new THREE.Group();
     pcb.position.set(-0.545, DESK_TOP, 0.2);
@@ -241,10 +266,12 @@ window.SideDesk = (function () {
     const jump = new THREE.Group();       // hop height, squash/stretch, pitch
     root.add(jump);
 
-    const fur = lambert(0xfbf5e8, { emissive: 0x2e2a22 });
-    const furLight = lambert(0xffffff, { emissive: 0x3a3630 });
-    const pink = lambert(0xf0a0ac);
-    const dark = lambert(0x2a1c16);
+    // coloured after the real one: a tan plush with a white muzzle, a red nose and white-lined ears
+    const fur = lambert(0xdcb473, { emissive: 0x35270f });
+    const furLight = lambert(0xe7c58c, { emissive: 0x3a2c14 });
+    const white = lambert(0xfffaf0, { emissive: 0x3a3630 });
+    const noseRed = lambert(0xc4363c, { emissive: 0x2a0a0c });
+    const dark = lambert(0x16110e);
 
     // body: an egg, fatter at the hips
     const body = mesh(new THREE.SphereGeometry(0.08, 24, 18), fur, 0, 0.075, -0.012, jump);
@@ -271,6 +298,9 @@ window.SideDesk = (function () {
     });
     const tag = mesh(new THREE.SphereGeometry(0.0135, 12, 10), tagMat, 0, 0.107, 0.083, jump);
     tag.userData.noShadow = true;
+    // the real rabbit wears neither: its brain is the board wired up beside it (see buildDesk)
+    collar.visible = false;
+    tag.visible = false;
 
     // head
     const head = new THREE.Group();
@@ -280,10 +310,14 @@ window.SideDesk = (function () {
     skull.scale.set(1.06, 0.95, 1.0);
     const cheeks = [];
     [-1, 1].forEach(s => {
-      const cheek = mesh(new THREE.SphereGeometry(0.023, 12, 10), furLight, s * 0.017, -0.02, 0.054, head);
+      const cheek = mesh(new THREE.SphereGeometry(0.023, 12, 10), white, s * 0.015, -0.02, 0.055, head);
       cheeks.push(cheek);
     });
-    const nose = mesh(new THREE.SphereGeometry(0.0095, 10, 8), pink, 0, -0.006, 0.07, head);
+    // the white runs up the bridge of the nose
+    const blaze = mesh(new THREE.SphereGeometry(0.02, 14, 12), white, 0, 0.003, 0.058, head);
+    blaze.scale.set(0.82, 1.2, 0.62);
+    const nose = mesh(new THREE.SphereGeometry(0.0056, 10, 8), noseRed, 0, -0.006, 0.0745, head);
+    nose.scale.set(1.2, 0.8, 0.7);
     const eyes = [];
     [-1, 1].forEach(s => {
       const eye = mesh(new THREE.SphereGeometry(0.0135, 12, 10), dark, s * 0.037, 0.014, 0.05, head);
@@ -303,7 +337,7 @@ window.SideDesk = (function () {
       pivot.rotation.set(-0.1, 0, -s * 0.16);
       const outer = mesh(new THREE.CapsuleGeometry(0.0185, 0.075, 6, 12), fur, 0, 0.05, 0, pivot);
       outer.scale.z = 0.5;
-      const inner = mesh(new THREE.CapsuleGeometry(0.011, 0.066, 4, 10), pink, 0, 0.05, 0.0062, pivot);
+      const inner = mesh(new THREE.CapsuleGeometry(0.0125, 0.066, 4, 10), white, 0, 0.05, 0.0062, pivot);
       inner.scale.z = 0.4;
       inner.userData.noShadow = true;
       head.add(pivot);

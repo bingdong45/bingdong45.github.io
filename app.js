@@ -300,19 +300,21 @@
     eraser:     { dist: 0.36, lift: 0.34 },
     mug:        { dist: 0.42, lift: 0.3 },
     maker:      { dist: 0.85, lift: 0.3 },
+    starling:   { dist: 0.55, lift: 0.14 },
   };
   // Each kind of thing gets its own caption look, and its own word for "tell me more".
   const PEEK_STYLE = {
     whiteboard: 'chalk', leftboard: 'chalk', rightboard: 'chalk',
     assignment: 'paper', notebook: 'paper', textbook: 'tag', bookshelf: 'tag',
     laptop: 'screen', pencil: 'sticky', eraser: 'sticky', mug: 'sticky',
-    globe: 'tag', window: 'tag', clock: 'tag', maker: 'bubble',
+    globe: 'tag', window: 'tag', clock: 'tag', maker: 'bubble', starling: 'bubble',
   };
   const PEEK_CTA = {
     whiteboard: 'See the list', leftboard: 'Read more', rightboard: 'Get in touch',
     assignment: 'Pick it up', notebook: 'Open the diary', textbook: 'Open the book', bookshelf: 'Browse the shelf',
     laptop: 'See the demos', pencil: 'Read it', eraser: 'Read it', mug: 'Take a look',
     globe: 'Spin it', window: 'Look outside', clock: 'Check the time', maker: 'More about it',
+    starling: 'About Starling',
   };
   const GROUPED = new Set(['rightboard']);   // several meshes that count as one thing
   const seat = three.camHome.clone();
@@ -346,7 +348,7 @@
       if (seen.has(id)) return;
       seen.add(id);
       if (!obj.geometry.boundingBox) obj.geometry.computeBoundingBox();
-      const center = obj.geometry.boundingBox.getCenter(new THREE.Vector3());
+      const center = u.spotAt ? u.spotAt.clone() : obj.geometry.boundingBox.getCenter(new THREE.Vector3());
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'hotspot';
@@ -440,6 +442,8 @@
   // the point to look at: the middle of the thing (or of the whole group)
   function targetOf(obj) {
     const key = obj.userData.hit;
+    // the starling's place is the laptop lid (if it were ever elsewhere it flies back there)
+    if (key === 'starling' && three.starling) return three.starling.homeTarget.clone();
     const objs = GROUPED.has(key) ? three.interactive.filter(o => o.userData.hit === key) : [obj];
     const p = new THREE.Vector3();
     objs.forEach((o) => {
@@ -464,6 +468,7 @@
     camGoal.x = clamp(camGoal.x, -4.1, 4.1);          // stay inside the room
     camGoal.z = clamp(camGoal.z, -3.5, 3.6);
     focus = { obj, key, extra: extra || obj.userData, target, cfg };
+    if (three.starling) three.starling.hold(key === 'starling');   // it sings when you walk up to it
     tracking = true;
     document.body.classList.add('away');
     dismissHint();
@@ -472,6 +477,7 @@
     closeRpsFloat();
     hidePeek();
     focus = null;
+    if (three.starling) three.starling.hold(false);
     tracking = false;
     camGoal.copy(seat);
     document.body.classList.remove('away');
@@ -689,6 +695,7 @@
         <section class="mk" id="mk-rabbit">
           <h3 class="mk-title">${r.title}<span class="mk-status">${r.status}</span></h3>
           <p class="mk-desc">${r.desc}</p>
+          ${r.img ? `<img class="mk-photo" src="${r.img}" alt="${r.imgAlt || ''}" width="1000" height="750" loading="lazy">` : ''}
         </section>
         <section class="mk" id="mk-robot">
           <h3 class="mk-title">${b.title}<span class="mk-status">${b.status}</span></h3>
@@ -750,6 +757,7 @@
               </div>
             </div>`).join('')}</div>`;
       case 'assignment':
+      case 'starling':
         return head + bodyHtml(w) + linkHtml(w.href, w.link);
       case 'maker':
         return renderMaker(w);

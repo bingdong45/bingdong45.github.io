@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mason Dong — Master’s Student in Computer Science, Cornell University</title>
-  <meta name="description" content="Bingyixuan (Mason) Dong — master’s student in Computer Science at Cornell University, interested in how people use, rely on, and trust large language models." />
+  <title>Mason Dong · Master’s Student in Computer Science, Cornell University</title>
+  <meta name="description" content="Bingyixuan (Mason) Dong, master’s student in Computer Science at Cornell University, interested in how people use, rely on, and trust large language models." />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DX00SNE6S"></script>
   <script>
@@ -14,58 +14,46 @@
     gtag('config', 'G-0DX00SNE6S');
   </script>
   <link rel="icon" href="img/profile.png" />
-  <link rel="stylesheet" href="css/style.css?v=40" />
+  <link rel="stylesheet" href="css/style.css?v=46" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Patrick+Hand&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- ── NAVBAR ─────────────────────────────────── -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner container">
-      <a href="#hero" class="nav-logo">Mason Dong</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#hero"         class="nav-link" data-section="hero">About</a>
-        <a href="#publications" class="nav-link" data-section="publications">Publications</a>
-        <a href="#projects"     class="nav-link" data-section="projects">Projects</a>
-        <a href="#background"   class="nav-link" data-section="background">Background</a>
-        <a href="#contact"      class="nav-link" data-section="contact">Contact</a>
-        <a href="#room" class="nav-cta nav-cta-outline">Interactive classroom</a>
+  <!-- ── TOP BAR: name, shortcuts to the three tabs, and the way into the classroom ── -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="topbar-name">Mason Dong</a>
+      <nav class="topbar-links" aria-label="Primary">
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
       </nav>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span>
-      </button>
+      <a href="#room" class="topbar-cta">Interactive classroom</a>
     </div>
-    <!-- mobile drawer -->
-    <div class="nav-drawer" id="nav-drawer">
-      <a href="#hero"         class="drawer-link" data-section="hero">About</a>
-      <a href="#publications" class="drawer-link" data-section="publications">Publications</a>
-      <a href="#projects"     class="drawer-link" data-section="projects">Projects</a>
-      <a href="#background"   class="drawer-link" data-section="background">Background</a>
-      <a href="#contact"      class="drawer-link" data-section="contact">Contact</a>
-      <a href="#room" class="drawer-link">Interactive classroom</a>
-    </div>
-  </header>
+  </div>
 
-  <!-- ── HERO ───────────────────────────────────── -->
-  <section class="hero" id="hero">
+  <!-- ── WHO I AM: name, two lines, links, and the classroom ───── -->
+  <header class="hero" id="hero">
     <div class="container hero-content">
-      <div class="hero-text reveal">
+      <div class="hero-text">
         <div class="hero-id">
           <img class="hero-face" src="face.jpg" alt="Mason Dong" width="112" height="112" />
           <div>
-            <p class="hero-greeting">Hello, I'm</p>
-            <h1>Bingyixuan<br><em>(Mason) Dong</em></h1>
+            <p class="hero-greeting">Hello, I’m</p>
+            <h1>Bingyixuan (Mason) Dong</h1>
           </div>
         </div>
         <p class="hero-subtitle">Master’s student in Computer Science &middot; Cornell University</p>
         <p class="hero-desc">I’m a master’s student at Cornell, working with Prof. René F. Kizilcec. I’m interested in how people use, rely on, and come to trust large language models.</p>
-        <p class="hero-desc">Previously I was at UW–Madison, where I worked with Prof. Bilge Mutlu.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Get in touch</a>
-          <a href="#publications" class="btn btn-ghost">Publications</a>
-        </div>
+        <p class="hero-desc">Previously I was at UW–Madison, where I did my <a href="https://minds.wisc.edu/server/api/core/bitstreams/2f04222b-b2ba-4547-a3a0-3f76662df94b/content" target="_blank" rel="noopener">honors thesis</a> with Prof. Bilge Mutlu.</p>
+        <!-- the email address is only written into the page when asked for (js/main.js, revealEmail) -->
+        <ul class="hero-links" id="contact">
+          <li><button class="hero-link" id="email-reveal" type="button" onclick="revealEmail()">Show email</button></li>
+          <li><a class="hero-link" href="https://github.com/bingdong45" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="hero-link" href="https://www.linkedin.com/in/bingyixuan-dong-866819302/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
       </div>
 
       <!-- The classroom, live, in a box. Clicking it grows the box to fill the screen
@@ -97,18 +85,24 @@
       <p class="room-note" id="roomCaption">This is live. Click it to walk around my classroom.</p>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ── PUBLICATIONS ──────────────────────────── -->
-  <section class="section" id="publications">
+  <!-- ── THE REST, ONE SECTION AT A TIME ─────────────────────────
+       The three links below are tabs: js/main.js shows the section you pick and hides the
+       other two. Without JavaScript they are ordinary links and all three sections show. -->
+  <main class="work" id="work">
     <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Peer-reviewed</p>
-        <h2>Publications</h2>
-      </div>
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <a class="tab" href="#publications">Publications</a>
+        <a class="tab" href="#projects">Projects</a>
+        <a class="tab" href="#background">Background</a>
+      </nav>
 
+      <!-- ── PUBLICATIONS ── -->
+      <section class="panel" id="publications">
+        <h2>Publications</h2>
       <ol class="pub-list">
-        <li class="pub reveal">
+        <li class="pub">
           <span class="pub-key">[C1]</span>
           <div class="pub-body">
             <h3 class="pub-title">What Do Students Ask LLM Programming Assistants For? A Large-Scale Problem-Level Analysis of Student Interactions</h3>
@@ -117,100 +111,144 @@
               Meenakshi Syamkumar, and Andrea C. Arpaci-Dusseau.
             </p>
             <p class="pub-venue">
-              <em>Proceedings of the 58th ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027).</em>
+              <em>Proceedings of the 58th ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027).</em> Full paper.
+              <span class="pub-status">To appear.</span>
             </p>
-            <p class="pub-status"><span class="status-tag">Full paper, to appear</span></p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="pub-key">[C2]</span>
+          <div class="pub-body">
+            <h3 class="pub-title">No Single Distance Fits All: A Project-Level Comparison of Code-Distance Measures in Introductory Data Science</h3>
+            <p class="pub-authors">
+              Yiyin Shen, <strong>Bingyixuan Dong</strong>, Tongzhou Li, Jennifer Scianna, Louis Oliphant,
+              Matthew Berland, Meenakshi Syamkumar, and Andrea C. Arpaci-Dusseau.
+            </p>
+            <p class="pub-venue">
+              <em>17th International Conference on Learning Analytics &amp; Knowledge (LAK 2027).</em> Full paper.
+              <span class="pub-status">To appear.</span>
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="pub-key">[P1]</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Sequence Analysis of Tutoring Moves in On-Demand Human Tutoring Chats on an Online Mathematics Practice Platform</h3>
+            <p class="pub-authors">
+              <strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Kirk Peter Vanacore, Longyu Zhang,
+              and René F. Kizilcec.
+            </p>
+            <p class="pub-venue">
+              <em>17th International Conference on Learning Analytics &amp; Knowledge (LAK 2027).</em> Poster.
+              <span class="pub-status">To appear.</span>
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="pub-key">[D1]</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Starling: A Prototype of Tutoring Move Library</h3>
+            <p class="pub-authors">
+              <strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Longyu Zhang, Kirk Peter Vanacore,
+              Rachel Slama, Jennifer St. John, and René F. Kizilcec.
+            </p>
+            <p class="pub-venue">
+              <em>17th International Conference on Learning Analytics &amp; Knowledge (LAK 2027).</em> Demo.
+              <span class="pub-status">To appear.</span>
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="pub-key">[R1]</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Research Brief: Recovering Authentic-Learning Course Design from Syllabi and Learning Management System Pages</h3>
+            <p class="pub-authors">
+              <strong>Bingyixuan Dong</strong>, Campbell James McColley, Deepthi Suresh, and Alexandra Werth.
+            </p>
+            <p class="pub-venue">
+              <em>ASEE Annual Conference &amp; Exposition (ASEE 2027).</em>
+              <span class="pub-status">Abstract accepted · research brief under review.</span>
+            </p>
           </div>
         </li>
       </ol>
-    </div>
-  </section>
+      </section>
 
-  <!-- ── PROJECTS ──────────────────────────────── -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Personal &amp; side projects</p>
+      <!-- ── PROJECTS ── -->
+      <section class="panel" id="projects">
         <h2>Projects</h2>
-      </div>
+        <div class="projects-grid">
 
-      <div class="projects-grid">
-
-        <!-- AI Rabbit -->
-        <article class="project-card reveal" data-num="01">
-          <div class="project-card-inner">
-            <div class="project-num">01</div>
+          <!-- Starling: the bird starts as the project's own mark and becomes the 3D model from the classroom once it loads (js/main.js, "The Starling card") -->
+          <article class="project-card project-card-starling">
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag project-tag-status">In progress</span>
-                <span class="project-tag">Personal project</span>
-              </div>
+              <h3 class="project-title">Starling</h3>
+              <p class="project-subtitle">Tutor Moves Library</p>
+              <p class="project-status">Research project · In progress</p>
+              <p class="project-links">
+                <a href="https://nationaltutoringobservatory.org/TutorMoveLib/" target="_blank" rel="noopener noreferrer" class="btn">Open Starling</a>
+                <a href="#room" class="text-link">Meet it in the classroom</a>
+              </p>
+            </div>
+            <a class="project-media starling-perch" id="starlingPerch" href="https://nationaltutoringobservatory.org/TutorMoveLib/" target="_blank" rel="noopener noreferrer" aria-label="Open Starling, the Tutor Moves Library">
+              <img id="starlingMark" src="img/starling-mark.png" alt="" width="188" height="128" loading="lazy" />
+              <canvas id="starlingCanvas" width="320" height="320" aria-hidden="true" hidden></canvas>
+            </a>
+          </article>
+
+          <!-- AI Rabbit: a photo of the real one -->
+          <article class="project-card">
+            <div class="project-body">
               <h3 class="project-title">AI Rabbit</h3>
-              <p class="project-desc">
-                A personal project: a rabbit with an AI built into it.
+              <p class="project-desc">A plush rabbit with an AI built into it.</p>
+              <p class="project-status">Personal project · Working demo</p>
+              <p class="project-links">
+                <a href="#room" class="text-link">Meet it in the classroom</a>
               </p>
             </div>
-          </div>
-        </article>
+            <figure class="project-media">
+              <img src="img/ai-rabbit.jpg" alt="The AI rabbit: a tan plush rabbit with a white nose and white-lined ears" width="880" height="660" loading="lazy" />
+            </figure>
+          </article>
 
-        <!-- Rock-Paper-Scissors Robot -->
-        <article class="project-card reveal" data-num="02">
-          <div class="project-card-inner">
-            <div class="project-num">02</div>
+          <!-- Rock-Paper-Scissors Robot: photos and video still to add -->
+          <article class="project-card project-card-plain">
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag project-tag-status">In progress</span>
-                <span class="project-tag">Personal project</span>
-              </div>
               <h3 class="project-title">Rock-Paper-Scissors Robot</h3>
-              <p class="project-desc">
-                A small robot I am building that plays rock-paper-scissors with you.
-              </p>
-              <div class="project-footer">
+              <p class="project-desc">A small robot I am building that plays rock-paper-scissors with you.</p>
+              <p class="project-status">Personal project · In progress</p>
+              <p class="project-links">
                 <a href="#room" class="text-link">Play it in the classroom</a>
-              </div>
+              </p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- MathVisual -->
-        <article class="project-card reveal" data-num="03">
-          <div class="project-card-inner">
-            <div class="project-num">03</div>
+          <!-- MathVisual: one generated animation as the example -->
+          <article class="project-card">
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">AI</span>
-                <span class="project-tag">Full Stack</span>
-                <span class="project-tag">Education</span>
-              </div>
               <h3 class="project-title">MathVisual</h3>
               <p class="project-subtitle">AI-Generated Math Animations</p>
-              <div class="project-footer">
-                <a href="mathvisual/" target="_blank" rel="noopener noreferrer" class="btn btn-primary project-btn">
-                  View Live Demo
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <div class="project-stack">
-                  <span>React</span><span>FastAPI</span><span>PostgreSQL</span>
-                </div>
-              </div>
+              <p class="project-status">AI, full stack, education</p>
+              <p class="project-status project-stack">React, FastAPI, PostgreSQL</p>
+              <p class="project-links">
+                <a href="mathvisual/" target="_blank" rel="noopener noreferrer" class="btn">View live demo</a>
+              </p>
             </div>
-          </div>
-        </article>
+            <figure class="project-media">
+              <video controls muted playsinline preload="none" poster="img/mathvisual-poster.jpg" width="854" height="480" aria-label="A generated animation explaining derivatives">
+                <source src="mathvisual/demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Generated from the prompt “Explain derivatives”</figcaption>
+            </figure>
+          </article>
 
-      </div>
-    </div>
-  </section>
+        </div>
+      </section>
 
-  <!-- ── BACKGROUND: education, research, work, honors — names only ── -->
-  <section class="section" id="background">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">In brief</p>
+      <!-- ── BACKGROUND: education, research, work, honors. Names only ── -->
+      <section class="panel" id="background">
         <h2>Background</h2>
-      </div>
-
-      <div class="cv-group reveal">
+      <div class="cv-group">
         <h3 class="cv-subhead">Education</h3>
         <ul class="award-list brief-list">
           <li class="entry-row">
@@ -224,9 +262,13 @@
         </ul>
       </div>
 
-      <div class="cv-group reveal">
+      <div class="cv-group">
         <h3 class="cv-subhead">Research</h3>
         <ul class="award-list brief-list">
+          <li class="entry-row">
+            <span class="award-name">National Tutoring Observatory, Cornell University <span class="row-sub">Graduate Research Assistant · <a href="https://nationaltutoringobservatory.org/TutorMoveLib/" target="_blank" rel="noopener">Starling: Tutor Moves Library</a></span></span>
+            <span class="entry-meta">2026 – Present</span>
+          </li>
           <li class="entry-row">
             <span class="award-name">LearnLab, Carnegie Mellon University <span class="row-sub">Summer Researcher</span></span>
             <span class="entry-meta">Summer 2026</span>
@@ -250,7 +292,7 @@
         </ul>
       </div>
 
-      <div class="cv-group reveal">
+      <div class="cv-group">
         <h3 class="cv-subhead">Teaching &amp; work</h3>
         <ul class="award-list brief-list">
           <li class="entry-row">
@@ -268,7 +310,7 @@
         </ul>
       </div>
 
-      <div class="cv-group reveal">
+      <div class="cv-group">
         <h3 class="cv-subhead">Honors</h3>
         <ul class="award-list brief-list">
           <li class="entry-row">
@@ -281,44 +323,18 @@
           </li>
         </ul>
       </div>
+      </section>
     </div>
-  </section>
-
-  <!-- ── CONTACT ───────────────────────────────── -->
-  <section class="section section-contact" id="contact">
-    <div class="container contact-container">
-      <div class="contact-text reveal">
-        <p class="section-label">Contact</p>
-        <h2>Let's Connect</h2>
-        <p class="contact-desc">Open to research collaborations and new projects. My CV is available on request — just email me.</p>
-      </div>
-      <div class="contact-links reveal reveal-delay-1">
-        <button class="contact-link" id="email-reveal" onclick="revealEmail()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-          <span>Click to reveal email</span>
-          <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-        <a href="https://github.com/bingdong45" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>GitHub</span>
-          <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/bingyixuan-dong-866819302/" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          <span>LinkedIn</span>
-          <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- ── FOOTER ────────────────────────────────── -->
   <footer class="footer">
     <div class="container">
+      <p>Open to research collaborations and new projects. My CV is available on request.</p>
       <p>&copy; 2026 Bingyixuan (Mason) Dong</p>
     </div>
   </footer>
 
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>

@@ -2412,6 +2412,24 @@ window.Classroom = (function () {
       sideDesk.interactive.forEach(o => interactive.push(o));
     }
 
+    // ---- Starling, the bird from the Tutor Moves Library logo (starling.js) ----
+    // It stays perched on the top edge of the laptop lid, looking around. A perch is where its
+    // feet go; yaw is the way it faces. (Give it more perches and it flies between them — see
+    // starling.js — but it is kept at home on purpose.)
+    let starling = null;
+    if (window.Starling) {
+      laptopScreenGroup.updateWorldMatrix(true, false);
+      const lidTop = new THREE.Vector3(0.155, lidHeight, -0.006).applyMatrix4(laptopScreenGroup.matrixWorld);
+      starling = window.Starling.build({
+        sparkle: '#fff3c9',                 // pale sparkles: teal ones are lost against the chalkboard
+        perches: [
+          { x: lidTop.x, y: lidTop.y, z: lidTop.z, yaw: 0.08, home: true },       // the laptop lid, facing my seat
+        ],
+      });
+      scene.add(starling.group);
+      starling.interactive.forEach(o => interactive.push(o));
+    }
+
     // ---- paper airplane resting on the right neighbor's desk ----
     const planeMat = new THREE.MeshLambertMaterial({ color: 0xfbf8ec, side: THREE.DoubleSide });
     const paperPlane = new THREE.Group();
@@ -3144,6 +3162,7 @@ window.Classroom = (function () {
       introActive: false, introStart: 0,
       pointerEnv: { pointerNX: 0, pointerNY: 0 },
       sideDesk,
+      starling,
       // things the camera can turn toward that are not clickable themselves
       anchors: { whiteboard },
       robotPlay: (move) => (sideDesk ? sideDesk.robotPlay(move) : null),
@@ -3249,6 +3268,9 @@ window.Classroom = (function () {
 
       // the rabbit hops, the robot practises
       if (sideDesk) sideDesk.update(tNow, dt, state.pointerEnv);
+
+      // the starling looks around from its perch
+      if (starling) starling.update(tNow, dt);
 
       // the globe turns, slowly
       globe.rotation.y += dt * 0.12;

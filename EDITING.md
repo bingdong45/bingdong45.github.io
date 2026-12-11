@@ -24,6 +24,7 @@ hand-written HTML in `index.html`. When a fact changes (new paper, new job), cha
 | **`room.html`** | The classroom's page: its on-screen buttons and styles | Easy — plain HTML |
 | **`scene.js`** | Text *painted onto 3D objects* — posters, pennants, book covers, laptop screen | Harder — buried in drawing code |
 | **`sidedesk.js`** | The side-projects desk: the rabbit, the robot, the "SIDE PROJECTS" sign | Harder — 3D code |
+| **`starling.js`** | The Starling bird: perched on the laptop lid in the classroom, and on a twig in its project card on the home page | Harder — 3D code |
 | **`app.js`** | Behaviour: looking around, the dots, the bottom bar, the panels, the game | Only for behaviour changes |
 
 **If a panel slides open, the words are in `content.js`.** That's the file you want 9 times out of 10.
@@ -63,6 +64,7 @@ top of the "walking over to things" section in `app.js` (`VIEWS`, `PEEK_STYLE`, 
 | `textbook` | The blue textbook, or **Publications** |
 | `assignment` | The sheet of paper on the teacher's desk, or **Thesis** |
 | `maker` | The rabbit or the robot on the side desk, or **Side projects** |
+| `starling` | The white-and-teal bird on the laptop lid (the Starling project) |
 | `bulletin` | **Experience** in the bottom bar (there is no object for it in the room) |
 | `notebook` | The diary on the desk |
 | `bookshelf` | The bookshelf on the right wall |
@@ -111,6 +113,14 @@ and optional `href` + `link`.
 `sub` holds the title and advisor. `body` (paragraphs) and `href` + `link` are supported but
 empty right now. `paper` is the handwritten lines on the 3D sheet (one string per line, about
 22 characters each).
+
+### Starling — `starling`
+
+`title`, `sub` (project name, lab, PI), and `href` + `link` for the button. The bird itself is
+`starling.js`; where it perches is set in `scene.js` (search `Starling`). It has one perch, so it
+stays put — give it more perches there and it flies between them. The same model appears in the
+Starling card on the home page (`index.html`, Projects; the drawing code is at the end of
+`js/main.js`). Before the 3D model loads, that card shows `img/starling-mark.png`.
 
 ### Side projects — `maker`
 
@@ -163,22 +173,31 @@ and the classroom never loads — open the browser console (`Cmd+Option+J`) and 
 
 # Part 2 — `index.html` (the main page)
 
-Plain HTML, top to bottom in the order you see it, built like a typical academic homepage:
+Plain HTML. The page is one screen: who you are at the top, then three tabs that show one
+section at a time.
 
-1. **Hero** — small photo, a two-paragraph bio ("I work with …; previously …"), a few topic tags,
-   and "CV available on request". Beside it, the classroom box (Part 3).
-2. **Publications**
-3. **Projects** — the rabbit, the robot, MathVisual.
-4. **Background** — Education, Research, Teaching & work, Honors: one line each, names only.
-5. **Contact**
+1. **Top** — small photo, name, a two-paragraph bio ("I work with …; previously …"), and the
+   links (email, GitHub, LinkedIn). Beside it, the classroom box (Part 3).
+2. **Tabs** — the three links in `<nav class="tabs">`. Each one shows the `<section class="panel">`
+   whose `id` matches its `href`:
+   - **Publications** — one `<li class="pub">` per paper.
+   - **Projects** — Starling, the rabbit, the robot, MathVisual: one `project-card` each, words
+     on the left and a picture, 3D model or video on the right.
+   - **Background** — Education, Research, Teaching & work, Honors: one line each, names only.
+3. **Footer** — the "open to collaborations / CV on request" line.
 
 Search for the text you want to change and edit it in place.
 
 - **Add a line to Background:** copy an `<li class="entry-row">` block inside the right list.
-  The small second line is the `<span class="row-sub">`.
-- **Add a personal project:** copy a `project-card` `<article>` in the Projects section.
-- **Styles** are in `css/style.css`; the nav highlighting uses the `sections` list in
-  `js/main.js` — add a section's id there if you add a section.
+  The grey part after the dot is the `<span class="row-sub">`.
+- **Add a project:** copy a `project-card` `<article>` in the Projects section. The picture or
+  video goes in its `<figure class="project-media">`; a card with nothing to show yet gets the
+  class `project-card-plain` and no figure (the robot is like this for now).
+- **Add a tab:** add a link to `<nav class="tabs">` and a `<section class="panel" id="…">` with
+  the same id. `js/main.js` picks it up by itself.
+- **Styles** are in `css/style.css`. Every colour is named once, at the top of that file.
+- **Pictures:** the rabbit photo is `img/ai-rabbit.jpg`; the MathVisual video is
+  `mathvisual/demo.mp4` with `img/mathvisual-poster.jpg` as its still.
 
 ---
 
@@ -249,7 +268,7 @@ misses the trash can — are also in `scene.js`: search `goldfish`, `mobile`, `t
 
 ### 1. Bump the cache version — required for JS edits
 
-If you changed **`content.js`, `sidedesk.js`, `scene.js`, or `app.js`**, open `room.html`,
+If you changed **`content.js`, `sidedesk.js`, `starling.js`, `scene.js`, or `app.js`**, open `room.html`,
 go to the `<script src=…>` lines near the bottom, and bump all four numbers together:
 
 ```html
@@ -293,6 +312,7 @@ See `RUNNING.md` for the full command reference.
 | Education | `content.js` → `leftboard.education` **and** `index.html` (Background) |
 | Publications | `content.js` → `textbook.pubs` **and** `index.html` |
 | The rabbit / robot descriptions | `content.js` → `maker` **and** `index.html` (Projects) |
+| The Starling project (name, link) | `content.js` → `starling` and `whiteboard.items` **and** `index.html` (Projects, Background) |
 | Teaching, jobs, honors | `content.js` → `bulletin.items` **and** `index.html` (Background) |
 | Email / GitHub / LinkedIn | `content.js` → `rightboard.contacts` **and** `index.html` + `js/main.js` (email) |
 | Favorite books | `content.js` → `bookshelf.books` |
