@@ -696,6 +696,7 @@
           <h3 class="mk-title">${r.title}<span class="mk-status">${r.status}</span></h3>
           <p class="mk-desc">${r.desc}</p>
           ${r.img ? `<img class="mk-photo" src="${r.img}" alt="${r.imgAlt || ''}" width="1000" height="750" loading="lazy">` : ''}
+          ${linkHtml(r.href, r.link)}
         </section>
         <section class="mk" id="mk-robot">
           <h3 class="mk-title">${b.title}<span class="mk-status">${b.status}</span></h3>

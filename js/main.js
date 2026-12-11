@@ -6,12 +6,11 @@ const tabLinks = Array.from(document.querySelectorAll(".tab"));
 const panelIds = tabLinks.map((a) => a.getAttribute("href").slice(1));
 const tabBar = document.getElementById("tabs");
 const topBar = document.getElementById("topbar");
-const shortcuts = Array.from(document.querySelectorAll(".topbar-links a"));
 
 function showTab(id, opts) {
   if (!panelIds.includes(id)) return false;
   panelIds.forEach((pid) => { document.getElementById(pid).hidden = pid !== id; });
-  tabLinks.concat(shortcuts).forEach((a) => {
+  tabLinks.forEach((a) => {
     if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
     else a.removeAttribute("aria-current");
   });
@@ -51,7 +50,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 function revealEmail() {
   const btn = document.getElementById("email-reveal");
   const email = "bingyxdong" + "@" + "gmail.com";
-  btn.outerHTML = '<a class="hero-link" id="email-link" href="mailto:' + email + '">' + email + "</a>";
+  const icon = btn.querySelector("svg");    // keep the envelope
+  btn.outerHTML = '<a class="hero-link" id="email-link" href="mailto:' + email + '">' +
+    (icon ? icon.outerHTML : "") + "<span>" + email + "</span></a>";
   const link = document.getElementById("email-link");
   if (link) link.focus();
 }
@@ -289,7 +290,7 @@ function revealEmail() {
     if (visible && !started) {
       started = true;
       (window.THREE ? Promise.resolve() : load("https://unpkg.com/three@0.160.0/build/three.min.js"))
-        .then(() => (window.Starling ? null : load("starling.js?v=48")))
+        .then(() => (window.Starling ? null : load("starling.js?v=58")))
         .then(start)
         .catch(() => {});
     } else if (visible && start.run) start.run();

@@ -4,7 +4,7 @@
 window.CONTENT = {
   profile: {
     name: 'Bingyixuan (Mason) Dong',
-    role: 'Master\'s student in Computer Science at Cornell · interested in how people use, rely on, and trust LLMs',
+    role: 'Master\'s student in Computer Science at Cornell · interested in HCI and education',
     location: 'Ithaca, NY',
   },
 
@@ -50,11 +50,11 @@ window.CONTENT = {
     // the three chalk lines + tags painted on the 3D board itself
     board: {
       line1: 'CS master\'s · Cornell',
-      line2: 'How people use & trust LLMs',
-      tags: ['LLMs', 'Trust', 'Learning', 'HCI'],
+      line2: 'HCI & education',
+      tags: ['HCI', 'Education', 'Learning', 'LLMs'],
     },
     body: [
-      'I\'m a master\'s student in Computer Science at Cornell, working with Prof. René F. Kizilcec. I\'m interested in how people use, rely on, and come to trust large language models.',
+      'I\'m a master\'s student in Computer Science at Cornell, working with Prof. René F. Kizilcec at the <a href="https://nationaltutoringobservatory.org/" target="_blank" rel="noopener">National Tutoring Observatory</a>. I\'m interested in human-computer interaction (HCI) and education.',
       'Previously I was at UW–Madison, where I did my <a href="https://minds.wisc.edu/server/api/core/bitstreams/2f04222b-b2ba-4547-a3a0-3f76662df94b/content" target="_blank" rel="noopener">honors thesis</a> with Prof. Bilge Mutlu.',
     ],
     education: [
@@ -83,8 +83,20 @@ window.CONTENT = {
   textbook: {
     kicker: 'The textbook',
     title: 'Publications & talks',
-    sub: 'Peer-reviewed papers, posters, and demos first, then work under review and talks.',
+    sub: 'Papers, posters, demos, and talks.',
     pubs: [
+      { tag: 'D1', year: '2027',
+        authors: '<strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Longyu Zhang, Kirk Peter Vanacore, Rachel Slama, Jennifer St. John, and René F. Kizilcec.',
+        title: 'Starling: A Prototype of Tutoring Move Library.',
+        venue: '17th International Conference on Learning Analytics & Knowledge (LAK 2027). Demo, to appear.' },
+      { tag: 'P1', year: '2027',
+        authors: '<strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Kirk Peter Vanacore, Longyu Zhang, and René F. Kizilcec.',
+        title: 'Sequence Analysis of Tutoring Moves in On-Demand Human Tutoring Chats on an Online Mathematics Practice Platform.',
+        venue: '17th International Conference on Learning Analytics & Knowledge (LAK 2027). Poster, to appear.' },
+      { tag: 'R1', year: '2027',
+        authors: '<strong>Bingyixuan Dong</strong>, Campbell James McColley, Deepthi Suresh, and Alexandra Werth.',
+        title: 'Research Brief: Recovering Authentic-Learning Course Design from Syllabi and Learning Management System Pages.',
+        venue: 'Abstract accepted; research brief under review at the ASEE Annual Conference & Exposition (ASEE 2027).' },
       { tag: 'C1', year: '2027',
         authors: 'Yiyin Shen, <strong>Bingyixuan Dong</strong>, Louis Oliphant, Matthew Berland, Meenakshi Syamkumar, and Andrea C. Arpaci-Dusseau.',
         title: 'What Do Students Ask LLM Programming Assistants For? A Large-Scale Problem-Level Analysis of Student Interactions.',
@@ -93,18 +105,6 @@ window.CONTENT = {
         authors: 'Yiyin Shen, <strong>Bingyixuan Dong</strong>, Tongzhou Li, Jennifer Scianna, Louis Oliphant, Matthew Berland, Meenakshi Syamkumar, and Andrea C. Arpaci-Dusseau.',
         title: 'No Single Distance Fits All: A Project-Level Comparison of Code-Distance Measures in Introductory Data Science.',
         venue: '17th International Conference on Learning Analytics & Knowledge (LAK 2027). Full paper, to appear.' },
-      { tag: 'P1', year: '2027',
-        authors: '<strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Kirk Peter Vanacore, Longyu Zhang, and René F. Kizilcec.',
-        title: 'Sequence Analysis of Tutoring Moves in On-Demand Human Tutoring Chats on an Online Mathematics Practice Platform.',
-        venue: '17th International Conference on Learning Analytics & Knowledge (LAK 2027). Poster, to appear.' },
-      { tag: 'D1', year: '2027',
-        authors: '<strong>Bingyixuan Dong</strong>, Zhuqian (Karen) Zhou, Longyu Zhang, Kirk Peter Vanacore, Rachel Slama, Jennifer St. John, and René F. Kizilcec.',
-        title: 'Starling: A Prototype of Tutoring Move Library.',
-        venue: '17th International Conference on Learning Analytics & Knowledge (LAK 2027). Demo, to appear.' },
-      { tag: 'R1', year: '2027',
-        authors: '<strong>Bingyixuan Dong</strong>, Campbell James McColley, Deepthi Suresh, and Alexandra Werth.',
-        title: 'Research Brief: Recovering Authentic-Learning Course Design from Syllabi and Learning Management System Pages.',
-        venue: 'Abstract accepted; research brief under review at the ASEE Annual Conference & Exposition (ASEE 2027).' },
       { tag: 'T1', year: '2026',
         authors: '<strong>Bingyixuan Dong</strong>. Advisor: Bilge Mutlu.',
         title: 'VisualCS: Enhancing Visualization in Computer Science Education Through AI-Powered Visual Generation.',
@@ -141,7 +141,9 @@ window.CONTENT = {
     kicker: 'The starling · research project',
     title: 'Starling',
     sub: 'Tutor Moves Library · National Tutoring Observatory, Cornell · PI: Prof. René F. Kizilcec.',
-    body: [],
+    body: [
+      '<a href="https://youtu.be/q1JDcu-Ms-0?t=2240" target="_blank" rel="noopener">Watch me present it</a> at the NTO Community of Practice, November 2026.',
+    ],
     href: 'https://nationaltutoringobservatory.org/TutorMoveLib/',
     link: 'Open Starling',
   },
@@ -156,7 +158,9 @@ window.CONTENT = {
       status: 'Working demo',
       img: 'img/ai-rabbit-board.jpg',
       imgAlt: 'The real AI rabbit: a tan plush rabbit, wired to a small blue circuit board',
-      desc: 'A plush rabbit with an AI built into it. The real one works; this one just hops around the desk.',
+      desc: 'An educational plush rabbit with an AI built into it. The real one works; this one just hops around the desk.',
+      href: 'https://drive.google.com/file/d/1FaiZRRytjN-DphoKMeA23VT3clBbeU0o/view',
+      link: 'Watch the demo',
     },
     robot: {
       title: 'Rock-paper-scissors robot',
