@@ -23,12 +23,7 @@ function showTab(id, opts) {
   return true;
 }
 
-// PREVIEW SWITCH (temporary, while choosing a layout): index.html?view=all turns the tabs off
-// and shows the three sections one after another on a single page.
-const tabsWanted = !/[?&]view=all\b/.test(location.search);
-if (!tabsWanted) document.documentElement.classList.add("tabs-off");
-
-if (tabLinks.length && tabsWanted) {
+if (tabLinks.length) {
   document.documentElement.classList.add("tabs-on");
   const fromAddress = location.hash.slice(1);
   if (!showTab(fromAddress, { scroll: true })) showTab(panelIds[0]);
@@ -44,7 +39,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       if (window.enterClassroom) window.enterClassroom();
       return;
     }
-    if (tabsWanted && panelIds.includes(id)) {     // a tab, or a link to one
+    if (panelIds.includes(id)) {     // a tab, or a link to one
       e.preventDefault();
       showTab(id, { scroll: !anchor.classList.contains("tab") });
       history.replaceState(null, "", "#" + id);
@@ -294,7 +289,7 @@ function revealEmail() {
     if (visible && !started) {
       started = true;
       (window.THREE ? Promise.resolve() : load("https://unpkg.com/three@0.160.0/build/three.min.js"))
-        .then(() => (window.Starling ? null : load("starling.js?v=46")))
+        .then(() => (window.Starling ? null : load("starling.js?v=48")))
         .then(start)
         .catch(() => {});
     } else if (visible && start.run) start.run();

@@ -410,11 +410,6 @@ html.room-open, html.room-open body { overflow: clip; }
   margin-bottom: 20px;
 }
 
-/* preview switch (index.html?view=all): no tabs, the three sections one after another */
-.tabs-off .tabs { display: none; }
-.tabs-off .panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
-.tabs-off .panel > h2 { padding-top: 8px; }
-
 /* with the tabs on, the tab is the section's title: keep the heading for screen readers only */
 .tabs-on .panel > h2 {
   position: absolute;
