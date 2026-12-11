@@ -290,7 +290,7 @@ function revealEmail() {
     if (visible && !started) {
       started = true;
       (window.THREE ? Promise.resolve() : load("https://unpkg.com/three@0.160.0/build/three.min.js"))
-        .then(() => (window.Starling ? null : load("starling.js?v=58")))
+        .then(() => (window.Starling ? null : load("starling.js?v=59")))
         .then(start)
         .catch(() => {});
     } else if (visible && start.run) start.run();
