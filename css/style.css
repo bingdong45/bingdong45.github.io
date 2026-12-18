@@ -33,6 +33,7 @@
   --room-cursor-shadow: rgba(0, 0, 0, 0.35);
   --bar-h: 52px;                       /* the top bar */
   --video-bg: #363636;                 /* the background of the MathVisual animation */
+  --color-plate: #ffffff;              /* behind a paper's picture, so figures drawn on white sit flush */
   --font-serif: "Fraunces", Georgia, serif;
   --font-hand: "Patrick Hand", "Comic Sans MS", cursive;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -427,11 +428,11 @@ html.room-open, html.room-open body { overflow: clip; }
 /* ========================================
    Publications
    In each entry the left column answers "where, what kind, has it appeared" at a glance;
-   the paper itself is on the right.
+   the paper itself is in the middle, and its picture is on the right.
    ======================================== */
 .pub {
   display: grid;
-  grid-template-columns: 144px minmax(0, 1fr);
+  grid-template-columns: 144px minmax(0, 1fr) 200px;
   gap: 0 24px;
   padding: 20px 0;
   border-top: 1px solid var(--color-border);
@@ -472,6 +473,21 @@ html.room-open, html.room-open body { overflow: clip; }
   line-height: 1.5;
   color: var(--color-text-tertiary);
 }
+
+/* the picture: as wide as its column and as tall as it needs, on a white plate */
+.pub-figure {
+  grid-column: 3;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-plate);
+}
+.pub-figure a { display: block; }
+.pub-figure img { display: block; width: 100%; height: auto; }
+.pub-figure a:hover img { opacity: 0.85; }
+/* a logo with a see-through background: no plate and no frame, straight on the page */
+.pub-figure-mark { padding: 0 24px; border: 0; border-radius: 0; background: none; }
 
 /* ========================================
    Projects: two by two, words on the left, the thing itself on the right
@@ -649,6 +665,7 @@ html.room-open, html.room-open body { overflow: clip; }
   .tab { font-size: 1.0625rem; }
   .pub { grid-template-columns: minmax(0, 1fr); }
   .pub-where { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 0 0 8px; }
+  .pub-figure { grid-column: 1; width: 200px; margin-top: 12px; }
   .project-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .cv-group { grid-template-columns: minmax(0, 1fr); }
   .cv-subhead { padding: 0 0 4px; }

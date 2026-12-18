@@ -180,7 +180,8 @@ section at a time.
    links (email, GitHub, LinkedIn). Beside it, the classroom box (Part 3).
 2. **Tabs** — the three links in `<nav class="tabs">`. Each one shows the `<section class="panel">`
    whose `id` matches its `href`:
-   - **Publications** — one `<li class="pub">` per paper.
+   - **Publications** — one `<li class="pub">` per paper: venue and status on the left, the
+     paper in the middle, its picture on the right.
    - **Projects** — Starling, the rabbit, the robot, MathVisual: one `project-card` each, words
      on the left and a picture, 3D model or video on the right.
    - **Background** — Education, Research, Teaching & work, Honors: one line each, names only.
@@ -198,6 +199,13 @@ Search for the text you want to change and edit it in place.
 - **Styles** are in `css/style.css`. Every colour is named once, at the top of that file.
 - **Pictures:** the rabbit photo is `img/ai-rabbit.jpg`; the MathVisual video is
   `mathvisual/demo.mp4` with `img/mathvisual-poster.jpg` as its still.
+- **A paper's picture:** put the file in `img/pubs/`, then copy a `<figure class="pub-figure">`
+  block from another paper to the end of that paper's `<li class="pub">` and change the two
+  file names, the `alt` text, and `width`/`height` (the picture's real size in pixels). The
+  link around the picture opens it at full size. A paper without a `<figure>` just has no
+  picture. A logo with a see-through background also gets the class `pub-figure-mark`, which
+  drops the white frame so it sits straight on the page
+  (Starling's is like this).
 
 ---
 
